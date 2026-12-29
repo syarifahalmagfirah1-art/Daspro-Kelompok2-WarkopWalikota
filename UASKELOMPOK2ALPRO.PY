@@ -109,3 +109,25 @@ def syarifah_proses_pesanan():
             syarifah_jumlah_pisang_epe = syarifah_jumlah_pesanan[syarifah_i]
 
     return [syarifah_kode_pesanan, syarifah_jumlah_pesanan, syarifah_subtotal,syarifah_total_porsi, syarifah_jumlah_pisang_epe]
+
+    def fakhrul_hitung_diskon_biaya(
+    fakhrul_subtotal, fakhrul_total_porsi,
+    fakhrul_jumlah_pisang_epe, fakhrul_diskon_voucher):
+    fakhrul_diskon_khusus = 0
+
+    if fakhrul_total_porsi >= 4:
+        fakhrul_diskon_khusus = 8000
+
+    fakhrul_subtotal_setelah_diskon = (fakhrul_subtotal - fakhrul_diskon_khusus - fakhrul_diskon_voucher)
+
+    if fakhrul_subtotal_setelah_diskon < 0:
+        fakhrul_subtotal_setelah_diskon = 0
+
+    if fakhrul_jumlah_pisang_epe >= 2:
+        fakhrul_pajak = 0
+    else:
+        fakhrul_pajak = fakhrul_subtotal_setelah_diskon * 5 // 100
+
+    fakhrul_total_bayar = (fakhrul_subtotal_setelah_diskon + fakhrul_pajak)
+
+    return [fakhrul_diskon_khusus, fakhrul_pajak, fakhrul_total_bayar]

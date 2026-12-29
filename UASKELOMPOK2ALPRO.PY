@@ -158,4 +158,67 @@ def fahim_cek_voucher(fahim_kode_voucher, fahim_nama_pelanggan, fahim_nim_ketua)
                 fahim_valid = True
 
     return fahim_valid
-    
+
+
+    # Fungsi Ini dibuat oleh nayla
+def nayla_laporan_harian(
+    nayla_nama_pelanggan, nayla_kode_pesanan, nayla_jumlah_pesanan, nayla_subtotal, nayla_diskon_khusus, nayla_diskon_voucher, 
+    nayla_pajak,nayla_total_bayar,nayla_mode, nayla_tanggal):
+    if nayla_mode == "SIMPAN":
+        print("\n========== STRUK WARKOP WALIKOTA ==========")
+        print("Tanggal:", nayla_tanggal)
+        print("Nama pelanggan:", nayla_nama_pelanggan)
+        print("-------------------------------------------")
+
+        for nayla_i in range(len(nayla_kode_pesanan)):
+            nayla_posisi = nayla_kode_pesanan[nayla_i] - 1
+            nayla_jumlah = nayla_jumlah_pesanan[nayla_i]
+            nayla_harga = harga_menu[nayla_posisi] * nayla_jumlah
+
+            print(nama_menu[nayla_posisi])
+            print(nayla_jumlah, " x Rp", harga_menu[nayla_posisi], " = Rp", nayla_harga)
+
+        print("-------------------------------------------")
+        print("Subtotal             : Rp", nayla_subtotal)
+        print("Diskon Kelompok 2    : Rp", nayla_diskon_khusus)
+        print("Diskon Voucher       : Rp", nayla_diskon_voucher)
+        print("Pajak PB1            : Rp", nayla_pajak)
+        print("TOTAL BAYAR          : Rp", nayla_total_bayar)
+        print("===========================================")
+
+        nayla_file = open("laporan_warkop_walikota.txt", "a")
+        nayla_file.write("Nama pelanggan: " + nayla_nama_pelanggan + "\n")
+        nayla_file.write("Tanggal: " + nayla_tanggal + "\n")
+
+        for nayla_i in range(len(nayla_kode_pesanan)):
+            nayla_posisi = nayla_kode_pesanan[nayla_i] - 1
+            nayla_file.write(nama_menu[nayla_posisi] + " | " + str(nayla_jumlah_pesanan[nayla_i]) + " x Rp" + str(harga_menu[nayla_posisi]) + "\n")
+
+        nayla_file.write("Subtotal: " + str(nayla_subtotal) + "\n")
+        nayla_file.write("Diskon kelompok: " + str(nayla_diskon_khusus) + "\n")
+        nayla_file.write("Diskon voucher: " + str(nayla_diskon_voucher) + "\n")
+        nayla_file.write("Pajak PB1: " + str(nayla_pajak) + "\n")
+        nayla_file.write("TOTAL BAYAR: " + str(nayla_total_bayar) + "\n")
+        nayla_file.write("REKAP;" + nayla_tanggal + ";" + str(nayla_total_bayar) + "\n")
+        nayla_file.write("-------------------------------------------\n")
+        nayla_file.close()
+
+    elif nayla_mode == "TUTUP":
+        print("\n========== LAPORAN PENDAPATAN HARIAN ==========")
+        nayla_total_pendapatan = 0
+
+        # Mode "a" membuat file jika belum ada, sehingga tidak crash
+        nayla_file = open("laporan_warkop_walikota.txt", "a")
+        nayla_file.close()
+
+        nayla_file = open("laporan_warkop_walikota.txt", "r")
+        for nayla_baris in nayla_file:
+            nayla_data = nayla_baris.strip().split(";")
+
+            # Hanya transaksi pada tanggal shift ini yang dijumlahkan
+            if nayla_data[0] == "REKAP" and nayla_data[1] == nayla_tanggal:
+                nayla_total_pendapatan = ( nayla_total_pendapatan + int(nayla_data[2]))
+
+        nayla_file.close()
+        print("Total Pendapatan Harian: Rp", nayla_total_pendapatan)
+        print("===============================================")

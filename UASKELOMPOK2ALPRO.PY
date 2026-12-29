@@ -12,7 +12,7 @@ harga_menu = [15000, 12000, 18000, 10000]
 stok_menu = [10, 8, 5, 12]
 nim_ketua = "266250100"
 
-# Fungsi ini dibuat oleh Syarifah 
+ 
 def syarifah_proses_pesanan():
     syarifah_kode_pesanan = []
     syarifah_jumlah_pesanan = []
@@ -110,6 +110,7 @@ def syarifah_proses_pesanan():
 
     return [syarifah_kode_pesanan, syarifah_jumlah_pesanan, syarifah_subtotal,syarifah_total_porsi, syarifah_jumlah_pisang_epe]
 
+
     def fakhrul_hitung_diskon_biaya(
     fakhrul_subtotal, fakhrul_total_porsi,
     fakhrul_jumlah_pisang_epe, fakhrul_diskon_voucher):
@@ -131,3 +132,30 @@ def syarifah_proses_pesanan():
     fakhrul_total_bayar = (fakhrul_subtotal_setelah_diskon + fakhrul_pajak)
 
     return [fakhrul_diskon_khusus, fakhrul_pajak, fakhrul_total_bayar]
+
+
+def fahim_cek_voucher(fahim_kode_voucher, fahim_nama_pelanggan, fahim_nim_ketua):
+    fahim_valid = False
+    fahim_nama = fahim_nama_pelanggan.replace(" ", "").upper()
+    fahim_voucher = fahim_kode_voucher.strip().upper()
+
+    if len(fahim_nama) >= 3 and len(fahim_voucher) == 8:
+        fahim_awalan = fahim_nama[-3:]
+        fahim_dua_angka = fahim_voucher[-2:]
+
+        fahim_angka = True
+        for fahim_huruf in fahim_dua_angka:
+            if fahim_huruf not in "0123456789":
+                fahim_angka = False
+
+        if fahim_voucher[:3] == fahim_awalan and fahim_angka:
+            fahim_angka_pertama = int(fahim_dua_angka[0])
+            fahim_angka_kedua = int(fahim_dua_angka[1])
+            fahim_selisih = abs(fahim_angka_pertama - fahim_angka_kedua)
+            fahim_digit_nim = int(fahim_nim_ketua[-1])
+
+            if fahim_selisih == fahim_digit_nim:
+                fahim_valid = True
+
+    return fahim_valid
+    

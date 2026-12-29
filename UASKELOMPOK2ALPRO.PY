@@ -12,7 +12,7 @@ harga_menu = [15000, 12000, 18000, 10000]
 stok_menu = [10, 8, 5, 12]
 nim_ketua = "266250100"
 
- 
+# Fungsi Ini dibuat oleh syarifah
 def syarifah_proses_pesanan():
     syarifah_kode_pesanan = []
     syarifah_jumlah_pesanan = []
@@ -110,7 +110,7 @@ def syarifah_proses_pesanan():
 
     return [syarifah_kode_pesanan, syarifah_jumlah_pesanan, syarifah_subtotal,syarifah_total_porsi, syarifah_jumlah_pisang_epe]
 
-
+# Fungsi Ini dibuat oleh fakhrul
     def fakhrul_hitung_diskon_biaya(
     fakhrul_subtotal, fakhrul_total_porsi,
     fakhrul_jumlah_pisang_epe, fakhrul_diskon_voucher):
@@ -134,6 +134,7 @@ def syarifah_proses_pesanan():
     return [fakhrul_diskon_khusus, fakhrul_pajak, fakhrul_total_bayar]
 
 
+# Fungsi Ini dibuat oleh fahim
 def fahim_cek_voucher(fahim_kode_voucher, fahim_nama_pelanggan, fahim_nim_ketua):
     fahim_valid = False
     fahim_nama = fahim_nama_pelanggan.replace(" ", "").upper()
@@ -160,7 +161,7 @@ def fahim_cek_voucher(fahim_kode_voucher, fahim_nama_pelanggan, fahim_nim_ketua)
     return fahim_valid
 
 
-    # Fungsi Ini dibuat oleh nayla
+# Fungsi Ini dibuat oleh nayla
 def nayla_laporan_harian(
     nayla_nama_pelanggan, nayla_kode_pesanan, nayla_jumlah_pesanan, nayla_subtotal, nayla_diskon_khusus, nayla_diskon_voucher, 
     nayla_pajak,nayla_total_bayar,nayla_mode, nayla_tanggal):
@@ -222,3 +223,86 @@ def nayla_laporan_harian(
         nayla_file.close()
         print("Total Pendapatan Harian: Rp", nayla_total_pendapatan)
         print("===============================================")
+
+
+
+# PROGRAM UTAMA 
+def syarifah_program_utama():
+    print("======================================")
+    print("       KASIR WARKOP WALIKOTA")
+    print("             KELOMPOK 2")
+    print("======================================")
+
+    syarifah_tanggal = input("Tanggal shift (DD-MM-YYYY): ").strip()
+    while ( len(syarifah_tanggal) != 10 or syarifah_tanggal[2] != "-" or syarifah_tanggal[5] != "-" or ";" in syarifah_tanggal):
+        syarifah_tanggal = input("Format salah. Tanggal (DD-MM-YYYY): ").strip()
+
+    syarifah_lanjut = True
+
+    while syarifah_lanjut == True:
+        syarifah_nama_pelanggan = input( "\nMasukkan nama pelanggan: ").strip()
+
+        while len(syarifah_nama_pelanggan) == 0:
+            print("Nama pelanggan tidak boleh kosong.")
+            syarifah_nama_pelanggan = input("Masukkan nama pelanggan: ").strip()
+
+        syarifah_hasil_pesanan = syarifah_proses_pesanan()
+        syarifah_kode_pesanan = syarifah_hasil_pesanan[0]
+        syarifah_jumlah_pesanan = syarifah_hasil_pesanan[1]
+        syarifah_subtotal = syarifah_hasil_pesanan[2]
+        syarifah_total_porsi = syarifah_hasil_pesanan[3]
+        syarifah_jumlah_pisang_epe = syarifah_hasil_pesanan[4]
+
+        if len(syarifah_kode_pesanan) > 0:
+            syarifah_diskon_voucher = 0
+            syarifah_pakai_voucher = input("Apakah menggunakan voucher? (Y/T): ").upper()
+
+            if syarifah_pakai_voucher == "Y":
+                syarifah_kode_voucher = input("Masukkan kode voucher: ").upper()
+
+                if fahim_cek_voucher( syarifah_kode_voucher, syarifah_nama_pelanggan, nim_ketua): 
+                    syarifah_diskon_voucher = 5000
+                    print("Voucher valid. Potongan Rp5.000 diberikan.")
+                else:
+                    print("Voucher tidak valid. Tidak ada potongan voucher.")
+            else:
+                print("Voucher tidak digunakan.")
+
+            syarifah_hasil_hitung = fakhrul_hitung_diskon_biaya(
+                syarifah_subtotal,
+                syarifah_total_porsi,
+                syarifah_jumlah_pisang_epe,
+                syarifah_diskon_voucher
+            )
+            syarifah_diskon_khusus = syarifah_hasil_hitung[0]
+            syarifah_pajak = syarifah_hasil_hitung[1]
+            syarifah_total_bayar = syarifah_hasil_hitung[2]
+
+            nayla_laporan_harian(
+                syarifah_nama_pelanggan,
+                syarifah_kode_pesanan,
+                syarifah_jumlah_pesanan,
+                syarifah_subtotal,
+                syarifah_diskon_khusus,
+                syarifah_diskon_voucher,
+                syarifah_pajak,
+                syarifah_total_bayar,
+                "SIMPAN",
+                syarifah_tanggal
+            )
+
+        print("\n1. Pelanggan berikutnya")
+        print("2. TUTUP KASIR")
+        syarifah_pilihan = input("Pilih (1/2): ").strip()
+
+        while syarifah_pilihan not in ["1", "2"]:
+            syarifah_pilihan = input("Masukkan 1 atau 2: ").strip()
+
+        if syarifah_pilihan == "2":
+            syarifah_lanjut = False
+
+    nayla_laporan_harian("", [], [], 0, 0, 0, 0, 0, "TUTUP", syarifah_tanggal)
+    print("Kasir telah ditutup. Terima kasih.")
+
+
+syarifah_program_utama()
